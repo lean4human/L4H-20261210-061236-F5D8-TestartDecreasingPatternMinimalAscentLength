@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admitted k is three, yielding the pattern (2,1,0). The guarded outer statement imposes no sharp-length assertion at k equal to zero, one or two.",
+      "clause": "decreasing-pattern",
+      "conclusion": "Every reference to the pattern in the minimality predicate denotes this canonical decreasing pattern. Its occurrences are precisely strictly decreasing subsequences with k positions.",
+      "definitions": "The pattern sends zero-based position i to k minus one minus i. Since i is strictly less than k, its values are the ranks k minus one through zero in descending order.",
+      "dependencies": "The pattern uses only the finite ordinal of size k and arithmetic on natural numbers. The guard and the index bound ensure the displayed subtraction agrees with integer subtraction.",
+      "hypotheses": "The source restricts the conjecture to decreasing patterns of length at least three. For each admitted k the canonical length-k pattern is determined by this formula.",
+      "nonvacuity": "The domain contains k equal to three and every larger natural. For every such k the canonical word is defined at every position and has k distinct ranks.",
+      "quantifiers": "The outer binder at Target.lean line 33 ranges over every natural k with 3 ≤ k, which enumerates exactly the integers admitted by the manuscript.",
+      "scope_and_credit": "The canonical word fixes the order type of the decreasing pattern in Testart’s final Ascent sequences bullet in arXiv:2602.12130v2, printed page 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prefix of length zero or one has no adjacent pair, equal adjacent values contribute zero, and a pair whose second index is the current position is excluded.",
+      "clause": "adjacent-ascents",
+      "conclusion": "The cardinality is the ascent count of the prefix preceding the chosen position, as used in the manuscript bound and in the source definition of asc.",
+      "definitions": "An eligible pair has consecutive positions, with the second one strictly before the designated position, and its first value strictly below its second value.",
+      "dependencies": "Finite enumeration, filtering, order on Fin n and natural-valued comparisons provide the prefix count. The function enters the later-entry bound through testartIsAscentSequence.",
+      "hypotheses": "The word has natural entries indexed by Fin n. Requiring pair.2 < i places both positions in the preceding prefix because the first position is immediately before the second.",
+      "nonvacuity": "The prefix (0,1) contributes exactly one ascent. The count therefore responds to the ascent condition even at the first prefix where an ascent is possible.",
+      "quantifiers": "For each word and designated position the filter ranges over every ordered pair of positions in the word. Each eligible pair contributes once to the cardinality.",
+      "scope_and_credit": "Testart defines ascents and their count at the opening of the Ascent sequences bullet on printed page 18. The Lean filter specializes that count to each preceding prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty word has no positions. In a one-entry word the only condition is that the entry is zero. At the second entry the preceding prefix has no ascent, so the bound is one.",
+      "clause": "ascent-sequence",
+      "conclusion": "The predicate imposes exactly the manuscript zero initial entry and later-entry condition. It applies both to the main word and to every shorter competitor.",
+      "definitions": "The n entries are encoded by a function from Fin n to ℕ. At position zero, the natural-valued entry being at most zero is equivalent to it equaling zero.",
+      "dependencies": "The later-entry branch depends on testartAscentCountBefore. The bibliographic reference [4] and the examples on pages 18–19 support the stated standard bound.",
+      "hypotheses": "Each later entry is bounded by one plus the number of strict adjacent ascents entirely in the preceding prefix. The final position is checked as well.",
+      "nonvacuity": "The source example (0,1,0) satisfies the stated bound. Omitting one from the prefix bound would force every entry to be zero by induction and would exclude that example.",
+      "quantifiers": "Every valid position of every natural-valued finite word is checked. Lean index zero corresponds to manuscript index one, and positive indices correspond to manuscript indices two through n.",
+      "scope_and_credit": "Printed page 18 omits the additive one. The manuscript uses the standard ascent-sequence definition, consistent with Testart’s examples and the work he cites as reference [4].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty pattern cannot occur in an empty word or one shorter than the pattern. Equal values are allowed where the pattern has ties and cannot appear in a decreasing occurrence.",
+      "clause": "pattern-containment",
+      "conclusion": "The first argument is the contained pattern and the second is the containing word, so the Lean relation follows the direction of the manuscript’s preceq symbol.",
+      "definitions": "StrictMono selects positions in increasing order. Over naturals, testing strict inequality in both orders preserves ties as well as each strict comparison.",
+      "dependencies": "The relation uses monotonicity of the position map and the linear order of natural values. It serves both the decreasing pattern and the possibly tied shorter word.",
+      "hypotheses": "The occurrence positions lie in Fin n and have no repetition. With the length-k pattern at line 23, values along those positions must strictly decrease.",
+      "nonvacuity": "The identity position map witnesses self-containment. The source examples 494 and 474 realize the equality of the first and third ranks in the pattern 010.",
+      "quantifiers": "For every pair of finite words the relation asks for one position map. The equivalence of comparisons is checked for every ordered pair of pattern positions.",
+      "scope_and_credit": "Testart’s section 1.1, printed page 1, defines subsequence order type and illustrates ties. Section 2 uses the same order for minimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty word satisfies the alphabet predicate vacuously and fails to contain the admitted pattern. A candidate with any missing value below a used value fails the normalization test.",
+      "clause": "normalized-containing-word",
+      "conclusion": "These conjuncts implement the manuscript’s normalized containing class before the last conjunct tests minimality against shorter competitors.",
+      "definitions": "The three conjuncts require the ascent-sequence rule, the initial interval of ranks and a decreasing occurrence. For a nonempty finite word, the predicate on ranks is equivalent to realizing every value from zero through its maximum.",
+      "dependencies": "The conjuncts call the ascent predicate, the initial alphabet predicate at lines 13–14 and the order-type containment predicate at lines 17–19.",
+      "hypotheses": "The candidate word belongs to the ascent-sequence class and contains the canonical decreasing pattern. As k is at least three, the occurrence ensures the word is nonempty.",
+      "nonvacuity": "Testart’s displayed example on page 19 uses all values from zero through twelve, and its final four entries form the decreasing pattern for k equal to four.",
+      "quantifiers": "For the same candidate word, normalization quantifies over every position and every natural a at most its value, and asks for some position whose value equals a.",
+      "scope_and_credit": "Section 1.1 defines the Cayley normalization. Section 2 Definition 3 gives the normalized minimality convention, which the final Section 7 bullet applies to ascent sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal-length self-containment is permitted. Competitors of length below k cannot contain the decreasing pattern and therefore cannot violate the last conjunct.",
+      "clause": "shorter-competitors",
+      "conclusion": "Excluding a shorter ascent word between the pattern and the candidate expresses the same minimality as requiring every intermediate ascent word to have length at least n.",
+      "definitions": "The shorter word must satisfy the ascent predicate and contain the decreasing pattern. Its order type must then fail to occur in the candidate for the candidate to pass.",
+      "dependencies": "Containment is used twice in its pattern-first direction. The reduction argument follows the rank compression in Section 2 and the fact that ascent counts depend only on strict comparisons.",
+      "hypotheses": "Only the candidate is explicitly normalized. Reducing a competing word preserves every strict comparison, every prefix ascent count and its occurrences, and can only decrease entries.",
+      "nonvacuity": "The last conjunct checks all shorter ascent sequences, with no restriction to contiguous factors or to deleting just one entry. Reduction retains the same length and the ascent condition.",
+      "quantifiers": "Every natural length strictly below n and every natural-valued word of that length is tested. Lengths at least n already meet the manuscript inequality.",
+      "scope_and_credit": "Section 2, Definition 3 and the following equivalence motivate the shorter-competitor formulation. The final Section 7 bullet changes the carrier to ascent sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the polynomial is allowed. Since k is at least three the natural subtraction by two does not truncate, and n below k cannot give a containing candidate.",
+      "clause": "upper-bound",
+      "conclusion": "The comparison is n ≤ the polynomial, yielding the conjectured universal upper bound. The upper bound is the first conjunct of the positive target.",
+      "definitions": "The quantifier applies to words satisfying testartMinimalAscentForDecrease. The expression k ^ 2 + 2 * k - 2 is the printed polynomial.",
+      "dependencies": "The bound uses the complete minimality predicate without a length cap on its universal domain. Its numerical operations are the usual natural exponentiation, multiplication, addition and subtraction.",
+      "hypotheses": "The only outer numerical restriction is 3 ≤ k. The bound applies whenever the candidate is a normalized, pattern-containing ascent sequence with no shorter competitor.",
+      "nonvacuity": "The second conjunct demands a minimal word for each admitted k, and the paper describes such a word. Upper-bound support therefore has an explicit mathematical witness obligation alongside it.",
+      "quantifiers": "For every admitted k the first conjunct ranges over every natural length n and every word of that length.",
+      "scope_and_credit": "Testart conjectures greatest achievable length in the final bullet on page 18. The archive supplies the construction side, and leaves this universal upper bound conjectural.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes the first case k equal to three at length thirteen. The paper illustrates k equal to four at length twenty-two, which is the same polynomial evaluated at four.",
+      "clause": "attainment",
+      "conclusion": "The existence of a word at the upper bound establishes attainment, so together the conjuncts express the proposed greatest length.",
+      "definitions": "The finite index type fixes the length exactly at k squared plus twice k minus two. The witness must satisfy the same minimality predicate as the upper-bound candidates.",
+      "dependencies": "The target expresses existence abstractly over Mathlib finite ordinals and the same ascent, normalization, containment and minimality predicates. It imposes no particular construction method.",
+      "hypotheses": "The restriction k ≥ 3 and the canonical pattern depend on the common outer parameter. The existential is unconditional within that domain.",
+      "nonvacuity": "Printed page 19 describes a witness by concatenating the repeated-value factors and a decreasing suffix, including the explicit k equal to four example.",
+      "quantifiers": "For every k in the same guarded outer domain the second conjunct requires at least one word of the indicated length.",
+      "scope_and_credit": "The construction is attributable to Benjamin Testart on printed pages 18–19, including footnote 4. The upper-bound conjecture remains a separate obligation within the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b69a5a8714206871957856ef998c2a218c3c6614b86c217598e0f03e0ab61313",
+  "repository": "lean4human/L4H-20261210-061236-F5D8-TestartDecreasingPatternMinimalAscentLength",
+  "reviewer_operation": "site-review-O1Wd_HsUAfxDVe190n_YDdusuiTimbKLIkuv6PeI4d8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and proposition cover the entire decreasing-pattern assertion on printed pages 18–19 of Testart’s arXiv:2602.12130v2, including each k at least three, the conjectured universal upper bound, and the author’s attainment construction as an existential obligation. Section 1.1 and Section 2 give the order type and normalization convention. The standard additive one in the later-entry rule reconciles the displayed definition with the author’s example 010 and the cited reference [4]. Rank reduction preserves strict comparisons and prefix ascent counts while weakly lowering entries, so the shorter-competitor test covers the normalized minimality relation. The numbered questions in Section 7 have separate objects and conclusions.",
+  "source_digest": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf",
+  "target_id": "proposition"
+}

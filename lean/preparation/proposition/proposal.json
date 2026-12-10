@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 3$, let $\\rho_k=(k-1,k-2,\\ldots,0)$.",
+      "id": "decreasing-pattern",
+      "lean_fragment": "let pattern : Fin k → ℕ := fun i => k - 1 - i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An ascent is an adjacent pair whose values strictly increase. Write $\\operatorname{asc}(u)$ for the number of ascents in a finite sequence $u$.",
+      "id": "adjacent-ascents",
+      "lean_fragment": "  (Finset.univ.filter fun pair : Fin n × Fin n =>\n    pair.1.val + 1 = pair.2.val ∧ pair.2 < i ∧ word pair.1 < word pair.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An ascent sequence $\\sigma=(\\sigma_1,\\ldots,\\sigma_n)$ has nonnegative integer entries, starts at $\\sigma_1=0$ when nonempty, and satisfies $\\sigma_i\\le 1+\\operatorname{asc}(\\sigma_1,\\ldots,\\sigma_{i-1})$ for $2\\le i\\le n$.",
+      "id": "ascent-sequence",
+      "lean_fragment": "def testartIsAscentSequence {n : ℕ} (word : Fin n → ℕ) : Prop :=\n  ∀ i : Fin n, word i ≤ (if i.val = 0 then 0 else 1 + testartAscentCountBefore word i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\tau\\preceq\\sigma$ when a subsequence at strictly increasing positions in $\\sigma$ has the same relative order, including ties, as $\\tau$. Thus $\\rho_k\\preceq\\sigma$ means that $\\sigma$ has a strictly decreasing subsequence of length $k$.",
+      "id": "pattern-containment",
+      "lean_fragment": "  ∃ positions : Fin m → Fin n, StrictMono positions ∧\n    ∀ i j : Fin m, pattern i < pattern j ↔ word (positions i) < word (positions j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\rho_k$-minimal ascent sequence is an ascent sequence $\\sigma$ whose set of values is $\\{0,\\ldots,\\max(\\sigma)\\}$ and for which $\\rho_k\\preceq\\sigma$.",
+      "id": "normalized-containing-word",
+      "lean_fragment": "  testartIsAscentSequence word ∧\n    testartUsesInitialAlphabet word ∧\n    testartContainsPattern pattern word ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In addition, every ascent sequence $\\tau$ with $\\rho_k\\preceq\\tau\\preceq\\sigma$ has length at least $n$.",
+      "id": "shorter-competitors",
+      "lean_fragment": "    ∀ (m : ℕ) (shorter : Fin m → ℕ), m < n →\n      testartIsAscentSequence shorter →\n      testartContainsPattern pattern shorter →\n      ¬ testartContainsPattern shorter word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every $\\rho_k$-minimal ascent sequence has length at most $k^2+2k-2$",
+      "id": "upper-bound",
+      "lean_fragment": "  ∀ k : ℕ, 3 ≤ k →\n    (∀ (n : ℕ) (word : Fin n → ℕ),\n      testartMinimalAscentForDecrease k word → n ≤ k ^ 2 + 2 * k - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that this length is attained for every such $k$.",
+      "id": "attainment",
+      "lean_fragment": "    (∃ word : Fin (k ^ 2 + 2 * k - 2) → ℕ, testartMinimalAscentForDecrease k word)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9950c67879a531a964065d37cfd8ebdd729c33f",
+  "reading": {
+    "en": {
+      "contribution": "A complete solution must establish both the universal upper bound and its attainment for every integer k at least three. The author gives a construction for attainment, leaving the upper bound conjectural.",
+      "credit": "Benjamin Testart proposed the sharp bound in On minimal pattern-containing inversion sequences, arXiv:2602.12130v2, Section 7, printed pages 18–19, and gave the attainment construction including footnote 4.",
+      "motivation": "Determine the greatest length of a basis element for avoidance of a decreasing pattern in ascent sequences.",
+      "statement": "For each integer $k\\ge 3$, let $\\rho_k=(k-1,k-2,\\ldots,0)$. Prove that every $\\rho_k$-minimal ascent sequence has length at most $k^2+2k-2$, and that this length is attained for every such $k$.",
+      "title": "Testart’s conjecture on the greatest length of minimal ascent sequences for a decreasing pattern"
+    },
+    "zh": {
+      "contribution": "完整解答须对每个至少为三的整数参数证明统一上界及该上界可以达到。原文给出了达到上界的构造，并将统一上界留作猜想。",
+      "credit": "Benjamin Testart 在 arXiv:2602.12130v2 第 7 节印刷第 18 至 19 页提出此猜想，并在续文和脚注 4 给出了达到该长度的构造。",
+      "motivation": "确定递减模式避免类的上升序列基底中，极小序列所能达到的最大长度。",
+      "statement": "对每个整数 $k\\ge 3$，令 $\\rho_k=(k-1,k-2,\\ldots,0)$。证明每个 $\\rho_k$-极小上升序列的长度都至多为 $k^2+2k-2$，且对每个这样的 $k$ 都能达到此长度。",
+      "title": "Testart 关于递减模式的极小上升序列最大长度的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061236-F5D8-TestartDecreasingPatternMinimalAscentLength",
+  "review_scope": {
+    "boundary_cases": "The first admissible k is three. Empty or shorter-than-k main words fail pattern containment. A first entry is required only when the word is nonempty, and an equal-length competitor is allowed.",
+    "correspondence": {
+      "conclusion": "For each admitted k every qualifying word is bounded above by the displayed polynomial and some qualifying word has exactly this length.",
+      "correspondence": "Fin indexes the word and occurrence positions. The prefix ascent count, rank coverage and exclusion of shorter containing ascent words implement the frozen definitions with the same order of arguments and quantifiers.",
+      "definitions": "The frozen manuscript uses the standard ascent prefix bound, including the additive one omitted in print, and the order-type subsequence relation and normalized minimality of Sections 1.1 and 2.",
+      "hypotheses": "The pattern length is at least three. Each candidate is a natural-valued ascent sequence using an initial interval of ranks, containing the decreasing pattern and minimal under pattern containment.",
+      "reviewer": "site-review-O1Wd_HsUAfxDVe190n_YDdusuiTimbKLIkuv6PeI4d8",
+      "scope": "The target concerns the decreasing-pattern conjecture for ascent sequences. Testart supplies attainment and asks for the upper bound. The numbered questions on trees and inversion sequences are independent.",
+      "source_statement": "The final Ascent sequences bullet of Section 7 of arXiv:2602.12130v2, printed pages 18–19, proposes the greatest length k squared plus twice k minus two for decreasing patterns of every length k at least three."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its objects are finite ordinals, natural arithmetic, a finite filtered count and monotone position maps. The source correction is grounded in the author’s examples and cited reference [4].",
+    "domains": "Natural-valued words are indexed by Fin n, and pattern and competitor lengths range over natural numbers. The natural k with 3 ≤ k covers exactly the source integer domain.",
+    "nonvacuity": "The corrected prefix rule admits the example 010. The source reports an attainment construction for every admissible k and exhibits the k equal to four case.",
+    "preparer": "site-publication-c9950c67879a531a964065d37cfd8ebdd729c33f",
+    "reviewer": "site-review-O1Wd_HsUAfxDVe190n_YDdusuiTimbKLIkuv6PeI4d8",
+    "source_sha256": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf",
+    "target_digest": "34978857524fca741639be84f403d9e70e6a18b56afd75eefd06d280d475d73d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Testart"
+    ],
+    "locator": "§7, Ascent sequences, final bullet on printed p. 18, continued on p. 19.",
+    "path": "README.md",
+    "prior_credit": "Testart gives the attainment construction for $k\\ge 3$ on printed pp. 18–19, with the block interleaving in footnote 4 and an explicit example for $k=4$. The universal upper bound is conjectured in the final Ascent sequences bullet.",
+    "revision": "c9950c67879a531a964065d37cfd8ebdd729c33f",
+    "sha256": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf"
+  },
+  "source_digest": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf",
+  "sources": {
+    "README.md": {
+      "sha256": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Count adjacent ascents with both positions strictly before the given position. -/\ndef testartAscentCountBefore {n : ℕ} (word : Fin n → ℕ) (i : Fin n) : ℕ :=\n  (Finset.univ.filter fun pair : Fin n × Fin n =>\n    pair.1.val + 1 = pair.2.val ∧ pair.2 < i ∧ word pair.1 < word pair.2).card\n\n/-- The first term is zero and later terms use the ascent count of the preceding prefix. -/\ndef testartIsAscentSequence {n : ℕ} (word : Fin n → ℕ) : Prop :=\n  ∀ i : Fin n, word i ≤ (if i.val = 0 then 0 else 1 + testartAscentCountBefore word i)\n\n/-- Every value below a used value is also used. -/\ndef testartUsesInitialAlphabet {n : ℕ} (word : Fin n → ℕ) : Prop :=\n  ∀ i : Fin n, ∀ a : ℕ, a ≤ word i → ∃ j : Fin n, word j = a\n\n/-- Strict comparisons in both directions determine the order and ties of the subsequence. -/\ndef testartContainsPattern {m n : ℕ} (pattern : Fin m → ℕ) (word : Fin n → ℕ) : Prop :=\n  ∃ positions : Fin m → Fin n, StrictMono positions ∧\n    ∀ i j : Fin m, pattern i < pattern j ↔ word (positions i) < word (positions j)\n\n/-- Minimality for the decreasing pattern is tested against all shorter ascent sequences. -/\ndef testartMinimalAscentForDecrease (k : ℕ) {n : ℕ} (word : Fin n → ℕ) : Prop :=\n  let pattern : Fin k → ℕ := fun i => k - 1 - i.val\n  testartIsAscentSequence word ∧\n    testartUsesInitialAlphabet word ∧\n    testartContainsPattern pattern word ∧\n    ∀ (m : ℕ) (shorter : Fin m → ℕ), m < n →\n      testartIsAscentSequence shorter →\n      testartContainsPattern pattern shorter →\n      ¬ testartContainsPattern shorter word\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    (∀ (n : ℕ) (word : Fin n → ℕ),\n      testartMinimalAscentForDecrease k word → n ≤ k ^ 2 + 2 * k - 2) ∧\n    (∃ word : Fin (k ^ 2 + 2 * k - 2) → ℕ, testartMinimalAscentForDecrease k word)\n",
+    "state": "preparing",
+    "target_digest": "34978857524fca741639be84f403d9e70e6a18b56afd75eefd06d280d475d73d"
+  },
+  "target_id": "proposition"
+}
