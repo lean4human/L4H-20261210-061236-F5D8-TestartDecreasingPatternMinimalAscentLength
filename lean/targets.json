@@ -24,6 +24,30 @@
           "value": "此猜想将确定递减模式避免类的上升序列基底长度的最优二次上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible k is three. Empty or shorter-than-k main words fail pattern containment. A first entry is required only when the word is nonempty, and an equal-length competitor is allowed.",
+        "correspondence": {
+          "conclusion": "For each admitted k every qualifying word is bounded above by the displayed polynomial and some qualifying word has exactly this length.",
+          "correspondence": "Fin indexes the word and occurrence positions. The prefix ascent count, rank coverage and exclusion of shorter containing ascent words implement the frozen definitions with the same order of arguments and quantifiers.",
+          "definitions": "The frozen manuscript uses the standard ascent prefix bound, including the additive one omitted in print, and the order-type subsequence relation and normalized minimality of Sections 1.1 and 2.",
+          "hypotheses": "The pattern length is at least three. Each candidate is a natural-valued ascent sequence using an initial interval of ranks, containing the decreasing pattern and minimal under pattern containment.",
+          "reviewer": "site-review-O1Wd_HsUAfxDVe190n_YDdusuiTimbKLIkuv6PeI4d8",
+          "scope": "The target concerns the decreasing-pattern conjecture for ascent sequences. Testart supplies attainment and asks for the upper bound. The numbered questions on trees and inversion sequences are independent.",
+          "source_statement": "The final Ascent sequences bullet of Section 7 of arXiv:2602.12130v2, printed pages 18–19, proposes the greatest length k squared plus twice k minus two for decreasing patterns of every length k at least three."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its objects are finite ordinals, natural arithmetic, a finite filtered count and monotone position maps. The source correction is grounded in the author’s examples and cited reference [4].",
+        "domains": "Natural-valued words are indexed by Fin n, and pattern and competitor lengths range over natural numbers. The natural k with 3 ≤ k covers exactly the source integer domain.",
+        "evidence": {
+          "audit_sha256": "f19b3a278e63e06390802dc6f7f09c5941058f7e8272fc5c1b5eea6d859d291a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b69a5a8714206871957856ef998c2a218c3c6614b86c217598e0f03e0ab61313"
+        },
+        "nonvacuity": "The corrected prefix rule admits the example 010. The source reports an attainment construction for every admissible k and exhibits the k equal to four case.",
+        "preparer": "site-publication-c9950c67879a531a964065d37cfd8ebdd729c33f",
+        "reviewer": "site-review-O1Wd_HsUAfxDVe190n_YDdusuiTimbKLIkuv6PeI4d8",
+        "source_sha256": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf",
+        "target_digest": "34978857524fca741639be84f403d9e70e6a18b56afd75eefd06d280d475d73d"
+      },
       "source": {
         "authors": [
           "Benjamin Testart"
@@ -34,7 +58,7 @@
         "revision": "c9950c67879a531a964065d37cfd8ebdd729c33f",
         "sha256": "8e281e6e79cf09900a9f16459f9d5dfa3aa66f5563ee685c8991354145da65bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34978857524fca741639be84f403d9e70e6a18b56afd75eefd06d280d475d73d"
     }
   }
